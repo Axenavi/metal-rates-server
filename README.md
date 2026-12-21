@@ -12,13 +12,14 @@ GET https://metal-rates-server.vercel.app/api/rates
 | --- | --- |
 | `gold` | Gold price per gram, in INR |
 | `silver` | Silver price per gram, in INR |
-| `updated` | The date the exchange rate was last fetched |
+| `updated` | The date of the metal prices |
+| `updatedAt` | The exact time of the metal prices, in UTC |
 
 ## Where the numbers come from
 
-- **Exchange rate:** USD to INR from [open.er-api.com](https://open.er-api.com), cached for the day.
-- **Metal prices:** fixed USD values set in `api/rates.js`. They are not live, so don't use this API for buying or selling.
+- **Metal prices:** live USD prices from [gold-api.com](https://gold-api.com).
+- **Exchange rate:** USD to INR from [open.er-api.com](https://open.er-api.com), updated daily.
 
-## Next step
+Results are cached for 10 minutes. If a source is down, the API returns the last prices it has, with their original time, or a `502` error if it has none.
 
-Replace the fixed metal prices with a live price source.
+These are international spot prices. Shops in India charge more, because of import duty, GST and making charges.
